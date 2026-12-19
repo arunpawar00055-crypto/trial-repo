@@ -41,6 +41,8 @@ jobs:
         run: npx --yes hyperframes@0.10.23 check || true
       - name: Render
         working-directory: projects/${{ inputs.project }}
+        env:
+          HYPERFRAMES_BROWSER_PATH: /usr/bin/google-chrome
         run: npx --yes hyperframes@0.10.23 render
       - name: Compress
         working-directory: projects/${{ inputs.project }}
