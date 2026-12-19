@@ -5,14 +5,10 @@ on:
       project:
         description: "Folder name under projects/"
         required: true
-      video_put_url:
-        description: "Signed Supabase upload URL for final.mp4 (optional)"
-        required: false
-        default: ""
-      cover_put_url:
-        description: "Signed Supabase upload URL for cover.jpg (optional)"
-        required: false
-        default: ""
+      upload:
+        description: "Upload final.mp4 + cover.jpg to Supabase reels/<project>/ (needs the CRON_SECRET repo secret)"
+        type: boolean
+        default: true
       sheet_at:
         description: "Seconds for the check contact sheet"
         required: false
@@ -58,12 +54,20 @@ jobs:
           montage ../../out/f*.jpg -tile x1 -geometry +4+4 ../../out/sheet.jpg && rm ../../out/f*.jpg
           [ -f cover.jpg ] && cp cover.jpg ../../out/cover.jpg || true
       - name: Upload to Supabase
+        if: ${{ inputs.upload }}
         env:
-          VURL: ${{ inputs.video_put_url }}
-          CURL: ${{ inputs.cover_put_url }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          APP: https://ankvidhan-automation.vercel.app
+          P: ${{ inputs.project }}
         run: |
-          if [ -n "$VURL" ]; then curl -s -w " video HTTP %{http_code}\n" -X PUT -H "Content-Type: video/mp4" -H "x-upsert: true" --data-binary @out/final.mp4 "$VURL" | tee out/upload.txt; fi
-          if [ -n "$CURL" ] && [ -f out/cover.jpg ]; then curl -s -w " cover HTTP %{http_code}\n" -X PUT -H "Content-Type: image/jpeg" -H "x-upsert: true" --data-binary @out/cover.jpg "$CURL" | tee -a out/upload.txt; fi
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET secret not set - skipping upload" | tee out/upload.txt; exit 0; fi
+          put() { # $1 file  $2 storage name  $3 content type
+            U=$(curl -s -H "Authorization: Bearer $CRON_SECRET" "$APP/api/admin/upload-url?path=$P/$2" | jq -r .signedUrl)
+            echo "::add-mask::$U"
+            curl -s -o /dev/null -w "$2 HTTP %{http_code}\n" -X PUT -H "Content-Type: $3" -H "x-upsert: true" --data-binary "@$1" "$U" | tee -a out/upload.txt
+          }
+          put out/final.mp4 final.mp4 video/mp4
+          [ -f out/cover.jpg ] && put out/cover.jpg cover.jpg image/jpeg || true
       - name: Save render to the renders branch
         run: |
           P="${{ inputs.project }}"
