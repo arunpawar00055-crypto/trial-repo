@@ -1,0 +1,80 @@
+name: Render reel
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Folder name under projects/"
+        required: true
+      video_put_url:
+        description: "Signed Supabase upload URL for final.mp4 (optional)"
+        required: false
+        default: ""
+      cover_put_url:
+        description: "Signed Supabase upload URL for cover.jpg (optional)"
+        required: false
+        default: ""
+      sheet_at:
+        description: "Seconds for the check contact sheet"
+        required: false
+        default: "3,15,40,62,75,90,108"
+permissions:
+  contents: write
+concurrency:
+  group: render-${{ inputs.project }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: System packages (ffmpeg, emoji + Devanagari fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-noto-core imagemagick >/dev/null
+      - name: Fetch voiceover
+        working-directory: projects/${{ inputs.project }}
+        run: |
+          if [ ! -f assets/voice.mp3 ] && [ -f assets/voice-url.txt ]; then curl -sSL -K assets/voice-url.txt -o assets/voice.mp3; fi
+          ls -la assets
+      - name: Check
+        working-directory: projects/${{ inputs.project }}
+        run: npx --yes hyperframes@0.10.23 check || true
+      - name: Render
+        working-directory: projects/${{ inputs.project }}
+        run: npx --yes hyperframes@0.10.23 render
+      - name: Compress
+        working-directory: projects/${{ inputs.project }}
+        run: |
+          RAW=$(ls -t renders/*.mp4 | head -1)
+          mkdir -p ../../out
+          ffmpeg -y -v error -i "$RAW" -c:v libx264 -crf 23 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart ../../out/final.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 ../../out/final.mp4 | tee ../../out/duration.txt
+          ffmpeg -v info -i ../../out/final.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume" | tee ../../out/volume.txt
+          i=0; for t in $(echo "${{ inputs.sheet_at }}" | tr ',' ' '); do ffmpeg -y -v error -ss $t -i ../../out/final.mp4 -frames:v 1 -vf scale=360:-1 ../../out/f$(printf %02d $i).jpg; i=$((i+1)); done
+          montage ../../out/f*.jpg -tile x1 -geometry +4+4 ../../out/sheet.jpg && rm ../../out/f*.jpg
+          [ -f cover.jpg ] && cp cover.jpg ../../out/cover.jpg || true
+      - name: Upload to Supabase
+        env:
+          VURL: ${{ inputs.video_put_url }}
+          CURL: ${{ inputs.cover_put_url }}
+        run: |
+          if [ -n "$VURL" ]; then curl -s -w " video HTTP %{http_code}\n" -X PUT -H "Content-Type: video/mp4" -H "x-upsert: true" --data-binary @out/final.mp4 "$VURL" | tee out/upload.txt; fi
+          if [ -n "$CURL" ] && [ -f out/cover.jpg ]; then curl -s -w " cover HTTP %{http_code}\n" -X PUT -H "Content-Type: image/jpeg" -H "x-upsert: true" --data-binary @out/cover.jpg "$CURL" | tee -a out/upload.txt; fi
+      - name: Save render to the renders branch
+        run: |
+          P="${{ inputs.project }}"
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          mv out /tmp/out
+          git fetch origin renders 2>/dev/null && git checkout renders 2>/dev/null || git checkout --orphan renders
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name renders -exec rm -rf {} +
+          mkdir -p "renders/$P" && cp /tmp/out/* "renders/$P/"
+          git add renders && git commit -qm "render $P $(date -u +%FT%TZ)" && git push -q origin renders
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.project }}
+          path: /tmp/out

@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Caveat:wght@600;700&display=block" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>:root{--paper:#E4EEDF;--ink:#1F2D3A;--red:#E0604A;--hl:#FFD670;--peach:#FDE6D6;--peach-line:#E8A07E;--red-dark:#B84A3A;--trap:#FFF6E6;--soft:#5B6B73;--teal:#2A9D8F;--lav:#8E7DBE}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);font-family:"Kalam",cursive;color:var(--ink)}
+#paper{position:absolute;inset:0;z-index:0}
+#cam{position:absolute;inset:0;z-index:2}
+#pages{position:absolute;inset:0}
+.page{position:absolute;inset:0}
+.w{position:absolute;white-space:pre;clip-path:inset(-20% 100% -20% -2%);line-height:1.6;padding:6px 4px;z-index:2}
+.w.red{color:var(--red)} .w.soft{color:var(--soft)} .w.bold{font-weight:700}
+.w.teal{color:var(--teal)}
+.w.h{font-family:"Caveat",cursive;font-weight:700;letter-spacing:.5px;line-height:1.35}
+.w.ul{border-bottom:4px solid var(--red);padding-bottom:2px}
+.w.pill{background:var(--peach);border:3px solid var(--peach-line);border-radius:40px;padding:2px 22px;color:var(--red-dark)}
+.w.tag{background:var(--hl);border:3px solid #D9A400;padding:0 16px;color:var(--ink);font-weight:700;border-radius:6px}
+.hlbar{position:absolute;background:var(--hl);border-radius:8px;transform-origin:0 50%;transform:scaleX(0);z-index:1;opacity:.9}
+.box{position:absolute;clip-path:inset(0 100% 100% 0);border:4px solid #E9A23B;border-radius:18px;background:var(--trap);z-index:0;box-shadow:8px 10px 0 rgba(233,162,59,.18)}
+svg.d{position:absolute;overflow:visible;z-index:1}
+svg.d path,svg.d circle,svg.d ellipse,svg.d line,svg.d polyline{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+svg.d .r{stroke:var(--red)}
+svg.d .f{fill:var(--peach);fill-opacity:0} svg.d .f2{fill:var(--hl);fill-opacity:0} svg.d .f3{fill:#E8E1F5;fill-opacity:0}
+svg.d .g1{fill:url(#gr1);fill-opacity:0} svg.d .g2{fill:url(#gr2);fill-opacity:0} svg.d .g3{fill:url(#gr3);fill-opacity:0}
+svg.d .g2n{fill:url(#grn);fill-opacity:0;stroke:#3F5F82;stroke-width:4} svg.d .cyt{fill:url(#gcell);fill-opacity:0;stroke:#D9932F;stroke-width:6} svg.d .s3{fill-opacity:0} svg.d .hi{stroke:#fff;stroke-opacity:.7}
+svg.d .bd{stroke-width:3} svg.d .lk{stroke-width:4}
+#pencil{position:absolute;left:0;top:0;width:520px;height:60px;z-index:20;filter:drop-shadow(14px 18px 10px rgba(30,45,58,.22))}
+
+svg.d{filter:drop-shadow(10px 18px 14px rgba(70,45,20,.28))}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="113.0">
+ <svg id="paper" class="clip" data-start="0" data-duration="113.0" data-track-index="0" width="1080" height="1920">
+  <defs>
+   <radialGradient id="gr1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F3E8FF"/><stop offset=".55" stop-color="#A98BDA"/><stop offset="1" stop-color="#4B2E83"/></radialGradient>
+   <radialGradient id="gr2" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF1E4"/><stop offset=".6" stop-color="#F4A261"/><stop offset="1" stop-color="#B5651D"/></radialGradient>
+   <radialGradient id="gr3" cx="35%" cy="25%" r="80%"><stop offset="0" stop-color="#FFF8DC"/><stop offset=".6" stop-color="#E9C46A"/><stop offset="1" stop-color="#B08A1E"/></radialGradient>
+   <radialGradient id="grn" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C6DCF2"/><stop offset="1" stop-color="#5E83AD"/></radialGradient><radialGradient id="gcell" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#FFFFFB"/><stop offset=".55" stop-color="#FDEFD6"/><stop offset=".9" stop-color="#F3C98A"/><stop offset="1" stop-color="#E3A653"/></radialGradient><radialGradient id="gknob" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#7A8796"/><stop offset="1" stop-color="#151E28"/></radialGradient><radialGradient id="ggold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".5" stop-color="#F2C14E"/><stop offset="1" stop-color="#A8741A"/></radialGradient><radialGradient id="gshade" cx="40%" cy="35%" r="70%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><radialGradient id="gplate" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#F4FBF0"/><stop offset="1" stop-color="#A9D8A0"/></radialGradient>
+  </defs>
+  <image href="assets/paper.jpg" width="1080" height="1920"/>
+ </svg>
+ <div id="cam">
+  <div id="pages"></div>
+  <svg id="pencil" viewBox="0 0 520 60">
+   <polygon points="0,30 46,14 46,46" fill="#E9DCC6"/><polygon points="0,30 14,25.5 14,34.5" fill="#55504a"/>
+   <rect x="46" y="14" width="440" height="32" rx="6" fill="#FBFAF7"/>
+   <rect x="46" y="14" width="440" height="8" fill="#ffffff"/><rect x="46" y="38" width="440" height="8" fill="#E4E1DA"/>
+   <rect x="478" y="14" width="34" height="32" rx="12" fill="#F2F0EC"/>
+  </svg>
+ </div>
+ <audio id="vo" src="assets/voice.mp3" data-start="0" data-duration="112.5" data-track-index="5" data-volume="1"></audio>
+ <audio id="sfx" src="assets/sfx.mp3" data-start="0" data-duration="113.0" data-track-index="6" data-volume="0.55"></audio>
+</div>
+<script>
+const CONFIG = { duration: 113.0, handle: "@biowithsaloni" };
+const SCRIPT = [
+{
+"start": 0,
+"end": 9.7,
+"items": [
+{
+"k": "text",
+"t": 0.05,
+"x": 150,
+"y": 300,
+"s": 92,
+"txt": "1 Glucose =",
+"c": "bold h"
+},
+{
+"k": "draw",
+"t": 0.4,
+"x": 750,
+"y": 260,
+"w": 150,
+"h": 150,
+"svg": "<polygon class=\"s3\" points=\"75.0,13.0 128.7,44.0 128.7,106.0 75.0,137.0 21.3,106.0 21.3,44.0\" style=\"fill:#FDE2D6;stroke:#E76F51;stroke-width:6\"/>",
+"dur": 0.5
+},
+{
+"k": "text",
+"t": 1.4,
+"x": 150,
+"y": 430,
+"s": 92,
+"txt": "? ATP",
+"c": "red bold h"
+},
+{
+"k": "text",
+"t": 2.64,
+"x": 170,
+"y": 640,
+"s": 140,
+"txt": "36",
+"c": "teal bold"
+},
+{
+"k": "text",
+"t": 3.52,
+"x": 440,
+"y": 680,
+"s": 60,
+"txt": "ya",
+"c": "soft",
+"pen": false
+},
+{
+"k": "text",
+"t": 3.68,
+"x": 600,
+"y": 640,
+"s": 140,
+"txt": "38",
+"c": "red bold"
+},
+{
+"k": "draw",
+"t": 4.3,
+"x": 560,
+"y": 610,
+"w": 260,
+"h": 210,
+"svg": "<ellipse class=\"r\" cx=\"130\" cy=\"105\" rx=\"120\" ry=\"95\"/>",
+"dur": 0.5
+},
+{
+"k": "text",
+"t": 4.88,
+"x": 150,
+"y": 920,
+"s": 56,
+"txt": "NEET mein sabse common galti 😬",
+"c": "hl bold"
+},
+{
+"k": "text",
+"t": 7.6,
+"x": 150,
+"y": 1060,
+"s": 64,
+"txt": "chalo, ginti karte hain 🧮",
+"c": "red bold"
+},
+{
+"k": "draw",
+"t": 8.9,
+"x": 150,
+"y": 1160,
+"w": 560,
+"h": 24,
+"svg": "<path class=\"r\" d=\"M0 12 C140 2 330 20 560 8\"/>",
+"dur": 0.4
+}
+]
+},
+{
+"start": 9.7,
+"end": 20.1,
+"items": [
+{
+"k": "text",
+"t": 9.84,
+"x": 150,
+"y": 255,
+"s": 42,
+"txt": "NCERT · Class 11 · Respiration in Plants",
+"c": "soft",
+"pen": false
+},
+{
+"k": "text",
+"t": 10.4,
+"x": 150,
+"y": 330,
+"s": 80,
+"txt": "NCERT rule 📏",
+"c": "red bold h"
+},
+{
+"k": "draw",
+"t": 13.2,
+"x": 150,
+"y": 520,
+"w": 110,
+"h": 110,
+"svg": "<circle class=\"s3\" cx=\"55\" cy=\"55\" r=\"48\" style=\"fill:#E9A23B;stroke:#74511D;stroke-width:4\"/><circle class=\"s3\" cx=\"55\" cy=\"55\" r=\"48\" style=\"fill:url(#gshade);stroke:none\"/><ellipse class=\"s3\" cx=\"39.6\" cy=\"36.8\" rx=\"18.2\" ry=\"10.6\" style=\"fill:#fff;opacity:.65;stroke:none\"/>",
+"dur": 0.4
+},
+{
+"k": "text",
+"t": 13.68,
+"x": 290,
+"y": 535,
+"s": 64,
+"txt": "NADH",
+"c": "bold"
+},
+{
+"k": "text",
+"t": 14.48,
+"x": 470,
+"y": 535,
+"s": 64,
+"txt": "=",
+"c": "soft",
+"pen": false
+},
+{
+"k": "text",
+"t": 15.04,
+"x": 560,
+"y": 535,
+"s": 64,
+"txt": "3 ATP",
+"c": "red bold"
+},
+{
+"k": "draw",
+"t": 15.3,
+"x": 560,
+"y": 640,
+"w": 170,
+"h": 60,
+"svg": "<circle class=\"s3\" cx=\"28.0\" cy=\"28\" r=\"22\" style=\"fill:#F2C14E;stroke:#796027;stroke-width:4\"/><circle class=\"s3\" cx=\"28.0\" cy=\"28\" r=\"22\" style=\"fill:url(#gshade);stroke:none\"/><ellipse class=\"s3\" cx=\"21.0\" cy=\"19.6\" rx=\"8.4\" ry=\"4.8\" style=\"fill:#fff;opacity:.65;stroke:none\"/><circle class=\"s3\" cx=\"84.0\" cy=\"28\" r=\"22\" style=\"fill:#F2C14E;stroke:#796027;stroke-width:4\"/><circle class=\"s3\" cx=\"84.0\" cy=\"28\" r=\"22\" style=\"fill:url(#gshade);stroke:none\"/><ellipse class=\"s3\" cx=\"77.0\" cy=\"19.6\" rx=\"8.4\" ry=\"4.8\" style=\"fill:#fff;opacity:.65;stroke:none\"/><circle class=\"s3\" cx=\"140.0\" cy=\"28\" r=\"22\" style=\"fill:#F2C14E;stroke:#796027;stroke-width:4\"/><circle class=\"s3\" cx=\"140.0\" cy=\"28\" r=\"22\" style=\"fill:url(#gshade);stroke:none\"/><ellipse class=\"s3\" cx=\"133.0\" cy=\"19.6\" rx=\"8.4\" ry=\"4.8\" style=\"fill:#fff;opacity:.65;stroke:none\"/>",
+"dur": 0.4
+},
+{
+"k": "draw",
+"t": 16.48,
+"x": 150,
+"y": 790,
+"w": 110,
+"h": 110,
+"svg": "<circle class=\"s3\" cx=\"55\" cy=\"55\" r=\"48\" style=\"fill:#8E7DBE;stroke:#473E5F;stroke-width:4\"/><circle class=\"s3\" cx=\"55\" cy=\"55\" r=\"48\" style=\"fill:url(#gshade);stroke:none\"/><ellipse class=\"s3\" cx=\"39.6\" cy=\"36.8\" rx=\"18.2\" ry=\"10.6\" style=\"fill:#fff;opacity:.65;stroke:none\"/>",
+"dur": 0.4
+},
+{
+"k": "text",
+"t": 16.96,
+"x": 290,
+"y": 805,
+"s": 64,
+"txt": "FADH₂",
+"c": "bold"
+},
+{
+"k": "text",
+"t": 18.48,
+"x": 470,
+"y": 805,
+"s": 64,
+"txt": "=",
+"c": "soft",
+"pen": false
+},
+{
+"k": "text",
+"t": 19.04,
+"x": 560,
+"y": 805,
+"s": 64,
+"txt": "2 ATP",
+"c": "red bold"
+},
+{
+"k": "draw",
+"t": 19.3,
+"x": 560,
+"y": 910,
+"w": 115,
+"h": 60,
+"svg": "<circle class=\"s3\" cx=\"28.0\" cy=\"28\" r=\"22\" style=\"fill:#F2C14E;stroke:#796027;stroke-width:4\"/><circle class=\"s3\" cx=\"28.0\" cy=\"28\" r=\"22\" style=\"fill:url(#gshade);stroke:none\"/><ellipse class=\"s3\" cx=\"21.0\" cy=\"19.6\" rx=\"8.4\" ry=\"4.8\" style=\"fill:#fff;opacity:.65;stroke:none\"/><circle class=\"s3\" cx=\"84.0\" cy=\"28\" r=\"22\" style=\"fill:#F2C14E;stroke:#796027;stroke-width:4\"/><circle class=\"s3\" cx=\"84.0\" cy=\"28\" r=\"22\" style=\"fill:url(#gshade);stroke:none\"/><ellipse class=\"s3\" cx=\"77.0\" cy=\"19.6\" rx=\"8.4\" ry=\"4.8\" style=\"fill:#fff;opacity:.65;stroke:none\"/>",
+"dur": 0.3
+},
+{
+"k": "text",
+"t": 17.8,
+"x": 150,
+"y": 1080,
+"s": 40,
+"txt": "ye do number yaad = poora sum easy",
+"c": "hl",
+"pen": false
+}
+]
+},
+{
+"start": 20.1,
+"end": 63.9,
+"items": [
+{
+"k": "text",
+"t": 20.24,
+"x": 150,
+"y": 240,
+"s": 64,
+"txt": "ATP ki ginti 🧮",
+"c": "red bold h"
+},
+{
+"k": "text",
+"t": 20.5,
+"x": 810,
+"y": 260,
+"s": 34,
+"txt": "ATP",
+"c": "soft",
+"pen": false
+},
+{
+"k": "text",
+"t": 21.28,
+"x": 150,
+"y": 345,
+"s": 46,
+"txt": "① Glycolysis",
+"c": "teal bold"
+},
+{
+"k": "text",
+"t": 22.4,
+"x": 470,
+"y": 352,
+"s": 32,
+"txt": "cytoplasm",
+"c": "pill"
+},
+{
+"k": "text",
+"t": 23.84,
+"x": 190,
+"y": 415,
+"s": 36,
+"txt": "Glucose → 2 Pyruvate",
+"c": "soft"
+},
+{
+"k": "text",
+"t": 26.24,
+"x": 190,
+"y": 470,
+"s": 40,
+"txt": "2 ATP (net)",
+"c": ""
+},
+{
+"k": "text",
+"t": 26.96,
+"x": 850,
+"y": 460,
+"s": 56,
+"txt": "2",
+"c": "red bold"
+},
+{
+"k": "text",
+"t": 28.48,
+"x": 190,
+"y": 525,
+"s": 40,
+"txt": "2 NADH × 3",
+"c": ""
+},
+{
+"k": "text",
+"t": 30.08,
+"x": 850,
+"y": 515,
+"s": 56,
+"txt": "6",
+"c": "red bold"
+},
+{
+"k": "text",
+"t": 32.24,
+"x": 150,
+"y": 610,
+"s": 46,
+"txt": "② Link reaction",
+"c": "teal bold"
+},
+{
+"k": "text",
+"t": 33.36,
+"x": 190,
+"y": 678,
+"s": 36,
+"txt": "Pyruvate → Acetyl CoA",
+"c": "soft"
+},
+{
+"k": "text",
+"t": 36.08,
+"x": 190,
+"y": 733,
+"s": 40,
+"txt": "2 NADH × 3",
+"c": ""
+},
+{
+"k": "text",
+"t": 38.88,
+"x": 850,
+"y": 723,
+"s": 56,
+"txt": "6",
+"c": "red bold"
+},
+{
+"k": "text",
+"t": 40.92,
+"x": 150,
+"y": 818,
+"s": 46,
+"txt": "③ Krebs cycle",
+"c": "teal bold"
+},
+{
+"k": "text",
+"t": 43.68,
+"x": 520,
+"y": 825,
+"s": 32,
+"txt": "2 turns 🔁",
+"c": "pill"
+},
+{
+"k": "text",
+"t": 45.12,
+"x": 190,
+"y": 886,
+"s": 40,
+"txt": "6 NADH × 3",
+"c": ""
+},
+{
+"k": "text",
+"t": 46.8,
+"x": 832,
+"y": 876,
+"s": 56,
+"txt": "18",
+"c": "red bold"
+},
+{
+"k": "text",
+"t": 48.16,
+"x": 190,
+"y": 941,
+"s": 40,
+"txt": "2 FADH₂ × 2",
+"c": ""
+},
+{
+"k": "text",
+"t": 50.4,
+"x": 850,
+"y": 931,
+"s": 56,
+"txt": "4",
+"c": "red bold"
+},
+{
+"k": "text",
+"t": 51.84,
+"x": 190,
+"y": 996,
+"s": 40,
+"txt": "2 GTP (direct)",
+"c": ""
+},
+{
+"k": "text",
+"t": 53.36,
+"x": 850,
+"y": 986,
+"s": 56,
+"txt": "2",
+"c": "red bold"
+},
+{
+"k": "draw",
+"t": 55.12,
+"x": 150,
+"y": 1068,
+"w": 790,
+"h": 20,
+"svg": "<path style=\"stroke:#577590;stroke-width:5\" d=\"M0 10 H790\"/>",
+"dur": 0.5
+},
+{
+"k": "draw",
+"t": 55.92,
+"x": 920,
+"y": 472,
+"w": 40,
+"h": 36,
+"svg": "<path class=\"r\" d=\"M4 18 L14 30 L36 4\"/>",
+"dur": 0.25,
+"pen": false
+},
+{
+"k": "draw",
+"t": 56.8,
+"x": 920,
+"y": 527,
+"w": 40,
+"h": 36,
+"svg": "<path class=\"r\" d=\"M4 18 L14 30 L36 4\"/>",
+"dur": 0.25,
+"pen": false
+},
+{
+"k": "draw",
+"t": 57.76,
+"x": 920,
+"y": 735,
+"w": 40,
+"h": 36,
+"svg": "<path class=\"r\" d=\"M4 18 L14 30 L36 4\"/>",
+"dur": 0.25,
+"pen": false
+},
+{
+"k": "draw",
+"t": 58.72,
+"x": 920,
+"y": 998,
+"w": 40,
+"h": 36,
+"svg": "<path class=\"r\" d=\"M4 18 L14 30 L36 4\"/>",
+"dur": 0.25,
+"pen": false
+},
+{
+"k": "draw",
+"t": 59.6,
+"x": 920,
+"y": 888,
+"w": 40,
+"h": 36,
+"svg": "<path class=\"r\" d=\"M4 18 L14 30 L36 4\"/>",
+"dur": 0.25,
+"pen": false
+},
+{
+"k": "draw",
+"t": 60.64,
+"x": 920,
+"y": 943,
+"w": 40,
+"h": 36,
+"svg": "<path class=\"r\" d=\"M4 18 L14 30 L36 4\"/>",
+"dur": 0.25,
+"pen": false
+},
+{
+"k": "text",
+"t": 61.44,
+"x": 150,
+"y": 1105,
+"s": 64,
+"txt": "Total =",
+"c": "bold"
+},
+{
+"k": "text",
+"t": 62.36,
+"x": 470,
+"y": 1085,
+"s": 96,
+"txt": "38 ATP ✓",
+"c": "red bold hl h"
+}
+]
+},
+{
+"start": 63.9,
+"end": 80.2,
+"items": [
+{
+"k": "text",
+"t": 64.08,
+"x": 150,
+"y": 240,
+"s": 76,
+"txt": "36 kahan se aaya? 🤔",
+"c": "red bold h"
+},
+{
+"k": "draw",
+"t": 66.0,
+"x": 110,
+"y": 360,
+"w": 860,
+"h": 520,
+"svg": "<rect class=\"cyt\" x=\"8\" y=\"8\" width=\"844\" height=\"504\" rx=\"70\"/><ellipse cx=\"630\" cy=\"270\" rx=\"200\" ry=\"150\" class=\"s3\" style=\"fill:#FDE2D6;stroke:#E76F51;stroke-width:6\"/><path style=\"stroke:#E76F51;stroke-width:5\" d=\"M470 270 C470 200 500 200 505 250 C510 340 540 340 545 250 C550 200 580 200 585 270 C590 340 620 340 625 270 C630 200 660 200 665 270 C670 340 700 340 705 270 C710 200 740 200 745 250 C750 320 780 320 790 270\"/>",
+"dur": 1.0
+},
+{
+"k": "text",
+"t": 68.08,
+"x": 170,
+"y": 400,
+"s": 34,
+"txt": "cytoplasm",
+"c": "soft"
+},
+{
+"k": "text",
+"t": 70.64,
+"x": 630,
+"y": 800,
+"s": 34,
+"txt": "mitochondria",
+"c": "soft"
+},
+{
+"k": "draw",
+"t": 67.44,
+"x": 110,
+"y": 360,
+"w": 860,
+"h": 520,
+"svg": "<circle class=\"s3\" cx=\"230\" cy=\"300\" r=\"46\" style=\"fill:#E9A23B;stroke:#74511D;stroke-width:4\"/><circle class=\"s3\" cx=\"230\" cy=\"300\" r=\"46\" style=\"fill:url(#gshade);stroke:none\"/><ellipse class=\"s3\" cx=\"215.3\" cy=\"282.5\" rx=\"17.5\" ry=\"10.1\" style=\"fill:#fff;opacity:.65;stroke:none\"/>",
+"dur": 0.4
+},
+{
+"k": "text",
+"t": 67.9,
+"x": 285,
+"y": 725,
+"s": 40,
+"txt": "NADH",
+"c": "bold"
+},
+{
+"k": "draw",
+"t": 71.4,
+"x": 110,
+"y": 360,
+"w": 860,
+"h": 520,
+"svg": "<path style=\"stroke:#577590;stroke-width:6;stroke-dasharray:14 10\" d=\"M285 290 C350 230 420 230 470 250 M450 232 L472 251 L446 266\"/>",
+"dur": 0.6
+},
+{
+"k": "draw",
+"t": 72.08,
+"x": 110,
+"y": 360,
+"w": 860,
+"h": 520,
+"svg": "<circle class=\"s3\" cx=\"630\" cy=\"150\" r=\"40\" style=\"fill:#8E7DBE;stroke:#473E5F;stroke-width:4\"/><circle class=\"s3\" cx=\"630\" cy=\"150\" r=\"40\" style=\"fill:url(#gshade);stroke:none\"/><ellipse class=\"s3\" cx=\"617.2\" cy=\"134.8\" rx=\"15.2\" ry=\"8.8\" style=\"fill:#fff;opacity:.65;stroke:none\"/>",
+"dur": 0.4
+},
+{
+"k": "text",
+"t": 72.5,
+"x": 810,
+"y": 480,
+"s": 40,
+"txt": "FADH₂",
+"c": "bold"
+},
+{
+"k": "text",
+"t": 69.68,
+"x": 150,
+"y": 920,
+"s": 36,
+"txt": "kuch cells mein: entry FADH₂ ban kar",
+"c": "soft"
+},
+{
+"k": "text",
+"t": 75.44,
+"x": 150,
+"y": 990,
+"s": 48,
+"txt": "har ek se sirf 2 ATP (3 nahi)",
+"c": "bold"
+},
+{
+"k": "text",
+"t": 77.2,
+"x": 150,
+"y": 1070,
+"s": 52,
+"txt": "2 NADH → 2 ATP kam",
+"c": "red bold"
+},
+{
+"k": "text",
+"t": 78.56,
+"x": 150,
+"y": 1160,
+"s": 80,
+"txt": "38 − 2 = 36",
+"c": "hl bold h"
+}
+]
+},
+{
+"start": 80.2,
+"end": 96.4,
+"items": [
+{
+"k": "box",
+"t": 80.3,
+"x": 110,
+"y": 300,
+"w": 860,
+"h": 900,
+"trap": true
+},
+{
+"k": "text",
+"t": 80.72,
+"x": 150,
+"y": 330,
+"s": 96,
+"txt": "NEET LOOP !",
+"c": "red bold h"
+},
+{
+"k": "draw",
+"t": 81.3,
+"x": 810,
+"y": 335,
+"w": 120,
+"h": 100,
+"svg": "<path class=\"r\" d=\"M80 20 A38 38 0 1 0 98 55 M98 30 L99 56 L76 52\"/>",
+"dur": 0.5
+},
+{
+"k": "text",
+"t": 82.0,
+"x": 150,
+"y": 500,
+"s": 44,
+"txt": "① NCERT answer = 38 ATP",
+"c": ""
+},
+{
+"k": "text",
+"t": 84.88,
+"x": 200,
+"y": 570,
+"s": 42,
+"txt": "NEET mein 38 hi mark karo ✓",
+"c": "red"
+},
+{
+"k": "text",
+"t": 86.64,
+"x": 150,
+"y": 690,
+"s": 44,
+"txt": "② Glycolysis",
+"c": ""
+},
+{
+"k": "text",
+"t": 88.48,
+"x": 200,
+"y": 760,
+"s": 42,
+"txt": "net = 2 ATP",
+"c": "teal"
+},
+{
+"k": "text",
+"t": 89.92,
+"x": 520,
+"y": 760,
+"s": 42,
+"txt": "gross = 4 ATP",
+"c": "red"
+},
+{
+"k": "text",
+"t": 91.2,
+"x": 150,
+"y": 880,
+"s": 44,
+"txt": "③ Krebs ka 1 turn",
+"c": ""
+},
+{
+"k": "text",
+"t": 93.6,
+"x": 200,
+"y": 950,
+"s": 40,
+"txt": "sirf 1 substrate-level",
+"c": "red"
+},
+{
+"k": "text",
+"t": 94.96,
+"x": 200,
+"y": 1010,
+"s": 40,
+"txt": "phosphorylation (GTP) ✓",
+"c": "red"
+}
+]
+},
+{
+"start": 96.4,
+"end": 113.0,
+"items": [
+{
+"k": "text",
+"t": 96.5,
+"x": 150,
+"y": 230,
+"s": 76,
+"txt": "Real NEET question",
+"c": "red h"
+},
+{
+"k": "text",
+"t": 97.2,
+"x": 150,
+"y": 345,
+"s": 42,
+"txt": "NEET 2020",
+"c": "tag"
+},
+{
+"k": "text",
+"t": 98.88,
+"x": 150,
+"y": 440,
+"s": 42,
+"txt": "The number of substrate level",
+"c": "bold",
+"dur": 0.8
+},
+{
+"k": "text",
+"t": 100.0,
+"x": 150,
+"y": 505,
+"s": 42,
+"txt": "phosphorylations in one turn of",
+"c": "bold",
+"dur": 0.8
+},
+{
+"k": "text",
+"t": 101.4,
+"x": 150,
+"y": 570,
+"s": 42,
+"txt": "citric acid cycle is:",
+"c": "bold",
+"dur": 0.6
+},
+{
+"k": "text",
+"t": 104.08,
+"x": 150,
+"y": 670,
+"s": 40,
+"txt": "1) Zero",
+"c": "",
+"dur": 0.4
+},
+{
+"k": "text",
+"t": 104.88,
+"x": 520,
+"y": 670,
+"s": 40,
+"txt": "2) One",
+"c": "",
+"dur": 0.4
+},
+{
+"k": "text",
+"t": 105.68,
+"x": 150,
+"y": 750,
+"s": 40,
+"txt": "3) Two",
+"c": "",
+"dur": 0.4
+},
+{
+"k": "text",
+"t": 106.32,
+"x": 520,
+"y": 750,
+"s": 40,
+"txt": "4) Three",
+"c": "",
+"dur": 0.4
+},
+{
+"k": "text",
+"t": 106.96,
+"x": 150,
+"y": 880,
+"s": 44,
+"txt": "comment your answer ↓",
+"c": "red"
+},
+{
+"k": "text",
+"t": 107.9,
+"x": 150,
+"y": 945,
+"s": 32,
+"txt": "send to your NEET friend",
+"c": "soft"
+},
+{
+"k": "text",
+"t": 108.84,
+"x": 150,
+"y": 990,
+"s": 32,
+"txt": "aise aur NEET concepts ke liye",
+"c": "soft"
+},
+{
+"k": "text",
+"t": 110.64,
+"x": 150,
+"y": 1032,
+"s": 50,
+"txt": "Follow @biowithsaloni",
+"c": "bold"
+},
+{
+"k": "draw",
+"t": 111.6,
+"x": 150,
+"y": 1108,
+"w": 480,
+"h": 20,
+"svg": "<path class=\"r\" d=\"M0 10 C120 2 300 18 480 8\"/>",
+"dur": 0.4
+}
+]
+}
+];
+/* ===== notebook-pencil engine v2 (interactive pencil, path-following, 3D fx) ===== */
+const tl = gsap.timeline({ paused: true });
+const D = CONFIG.duration;
+const pagesEl = document.getElementById('pages');
+const P = document.getElementById('pencil');
+const OY = -30;                       /* tip sits 30px below svg top edge */
+gsap.set(P, { rotation: 58, transformOrigin: '0px 30px', x: 1150, y: 1500 });
+const NS = 'http://www.w3.org/2000/svg';
+const strokes = [];                   /* {t, dur, start(), end(), at(p)} */
+const COLS = ['#2A9D8F', '#E9C46A', '#F4A261', '#8E7DBE', '#E76F51', '#577590'];
+
+function setPen(x, y, s) { gsap.set(P, { x: x, y: y + OY, scale: s }); }
+function addStroke(o) { strokes.push(o); }
+
+function mkSvg(page, it) {
+  const el = document.createElementNS(NS, 'svg');
+  el.setAttribute('class', 'd'); el.setAttribute('viewBox', `0 0 ${it.w} ${it.h}`);
+  el.setAttribute('width', it.w); el.setAttribute('height', it.h);
+  el.style.left = it.x + 'px'; el.style.top = it.y + 'px';
+  page.appendChild(el); return el;
+}
+
+/* ---------- text ---------- */
+function doText(page, it) {
+  const el = document.createElement('div');
+  el.className = 'w ' + (it.c || '');
+  el.textContent = it.txt; el.style.left = it.x + 'px'; el.style.top = it.y + 'px'; el.style.fontSize = it.s + 'px';
+  page.appendChild(el);
+  const dur = it.dur || Math.min(2.0, Math.max(0.4, [...it.txt].length * 0.05));
+  tl.fromTo(el, { clipPath: 'inset(-20% 100% -20% -2%)' }, { clipPath: 'inset(-20% -2% -20% -2%)', duration: dur, ease: 'none', immediateRender: false }, it.t);
+  if ((it.c || '').includes('hl')) {
+    const bar = document.createElement('div'); bar.className = 'hlbar';
+    page.insertBefore(bar, el);
+    tl.set(bar, { left: () => it.x, top: () => it.y + el.offsetHeight * 0.42, width: () => el.offsetWidth, height: () => el.offsetHeight * 0.48 }, 0);
+    tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: 'power2.out', immediateRender: false }, it.t + dur + 0.05);
+  }
+  if (it.pen === false) return;
+  const yb = () => it.y + el.offsetHeight * 0.64;
+  addStroke({ t: it.t, dur, start: () => ({ x: it.x + 4, y: yb() }), end: () => ({ x: it.x + el.offsetWidth, y: yb() }),
+    at: p => ({ x: it.x + 4 + (el.offsetWidth - 4) * p, y: yb() + Math.sin(p * el.offsetWidth / 17) * 5 }) });
+}
+
+/* ---------- drawn svg (pencil follows the real path) ---------- */
+function doDraw(page, it) {
+  const el = mkSvg(page, it); el.innerHTML = it.svg;
+  const dur = it.dur || 1.4;
+  const parts = [...el.querySelectorAll('path,circle,ellipse,line,polyline,rect')].filter(n => !n.closest('.nodraw'));
+  const lens = parts.map(p => (p.getTotalLength ? p.getTotalLength() : 100));
+  const total = lens.reduce((a, b) => a + b, 0) || 1;
+  let acc = 0;
+  parts.forEach((p, n) => {
+    const L = lens[n]; p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+    const st = it.t + dur * acc / total, d = Math.max(0.05, dur * L / total); acc += L;
+    tl.to(p, { strokeDashoffset: 0, duration: d, ease: 'none' }, st);
+    if (/\b(f|f2|f3|g1|g2|g3|cyt|g2n|s3)\b/.test(p.getAttribute('class') || ''))
+      tl.fromTo(p, { fillOpacity: 0 }, { fillOpacity: 1, duration: 0.4, immediateRender: false }, st + d * 0.85);
+  });
+  el.querySelectorAll('.pop').forEach((g, i) => {
+    tl.fromTo(g, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.3, ease: 'back.out(2.5)', immediateRender: false }, it.t + dur * 0.9 + i * 0.05);
+  });
+  if (it.spin) { const g = el.querySelector(it.spin); gsap.set(g, { transformOrigin: '50% 50%' }); tl.fromTo(g, { rotation: 0 }, { rotation: it.spinDeg || 140, duration: (it.until || D) - it.t, ease: 'none', immediateRender: false }, it.t); }
+  if (it.pen === false) return;
+  const pt = p => {
+    let want = p * total, k = 0; while (k < parts.length - 1 && want > lens[k]) { want -= lens[k]; k++; }
+    const q = parts[k].getPointAtLength ? parts[k].getPointAtLength(Math.min(want, lens[k])) : { x: 0, y: 0 };
+    return { x: it.x + q.x, y: it.y + q.y };
+  };
+  addStroke({ t: it.t, dur, start: () => pt(0), end: () => pt(1), at: pt });
+}
+
+/* ---------- box ---------- */
+function doBox(page, it) {
+  const el = document.createElement('div'); el.className = 'box' + (it.trap ? ' trap' : '');
+  Object.assign(el.style, { left: it.x + 'px', top: it.y + 'px', width: it.w + 'px', height: it.h + 'px' });
+  page.appendChild(el);
+  tl.fromTo(el, { clipPath: 'inset(0 100% 100% 0)' }, { clipPath: 'inset(0 0% 0% 0)', duration: 0.7, ease: 'power1.inOut', immediateRender: false }, it.t);
+  addStroke({ t: it.t, dur: 0.7, start: () => ({ x: it.x, y: it.y }), end: () => ({ x: it.x + it.w, y: it.y + it.h }),
+    at: p => ({ x: it.x + it.w * p, y: it.y + it.h * p }) });
+}
+
+/* ---------- 3D DNA helix (rotating, pencil traces it in) ---------- */
+function doHelix(page, it, pg) {
+  const n = it.n || 12, A = it.A || 80, H = it.h, dy = H / (n - 1);
+  const W = A * 2 + 60;
+  const el = mkSvg(page, { x: it.cx - W / 2, y: it.y, w: W, h: H + 30 });
+  const cx = W / 2, y0 = 15;
+  let html = '';
+  for (let i = 0; i < n; i++) html += `<line class="rung" style="stroke:${COLS[i % COLS.length]};stroke-width:7"/>`;
+  html += '<polyline class="bb1" style="stroke:#264653;stroke-width:7"/>';
+  html += '<polyline class="bb2" style="stroke:#E76F51;stroke-width:7"/>';
+  for (let i = 0; i < n; i++) html += '<circle class="n1" style="fill:#264653;stroke:none"/><circle class="n2" style="fill:#E76F51;stroke:none"/>';
+  el.innerHTML = html;
+  const rungs = el.querySelectorAll('.rung'), n1 = el.querySelectorAll('.n1'), n2 = el.querySelectorAll('.n2');
+  const b1 = el.querySelector('.bb1'), b2 = el.querySelector('.bb2');
+  const st = { rev: 0, ph: 0 };
+  const spinStart = pg.start, spinSpeed = it.speed || 1.6;
+  const geo = (i, ph) => { const th = i * 0.62 + ph; return { s: Math.sin(th), c: Math.cos(th), y: y0 + i * dy }; };
+  function render() {
+    const m = st.rev * (n - 1); let p1 = [], p2 = [];
+    for (let i = 0; i < n; i++) {
+      const g = geo(i, st.ph), on = st.rev > 0.001 && i <= m + 0.001;
+      const x1 = cx + A * g.s, x2 = cx - A * g.s;
+      rungs[i].setAttribute('x1', x1); rungs[i].setAttribute('x2', x2);
+      rungs[i].setAttribute('y1', g.y); rungs[i].setAttribute('y2', g.y);
+      rungs[i].setAttribute('opacity', on ? (0.35 + 0.65 * Math.abs(g.s)) : 0);
+      n1[i].setAttribute('cx', x1); n1[i].setAttribute('cy', g.y); n1[i].setAttribute('r', on ? 7 + 3.5 * g.c : 0); n1[i].setAttribute('opacity', 0.55 + 0.45 * g.c);
+      n2[i].setAttribute('cx', x2); n2[i].setAttribute('cy', g.y); n2[i].setAttribute('r', on ? 7 - 3.5 * g.c : 0); n2[i].setAttribute('opacity', 0.55 - 0.45 * g.c + 0.1);
+      if (on) { p1.push(x1 + ',' + g.y); p2.push(x2 + ',' + g.y); }
+    }
+    b1.setAttribute('points', p1.join(' ')); b2.setAttribute('points', p2.join(' '));
+  }
+  render();
+  tl.fromTo(st, { ph: 0 }, { ph: spinSpeed * ((pg.end || D) - spinStart), duration: (pg.end || D) - spinStart, ease: 'none', onUpdate: render, immediateRender: false }, spinStart);
+  tl.fromTo(st, { rev: 0 }, { rev: 1, duration: it.dur, ease: 'none', onUpdate: render, immediateRender: false }, it.t);
+  const ox = it.cx - W / 2, oy = it.y;
+  const at = p => { const t = it.t + p * it.dur; const g = geo(p * (n - 1), spinSpeed * (t - spinStart)); return { x: ox + cx + A * g.s, y: oy + g.y }; };
+  if (it.pen !== false) addStroke({ t: it.t, dur: it.dur, start: () => at(0), end: () => at(1), at });
+}
+
+/* ---------- amino-acid beads (polypeptide grows) ---------- */
+function doBeads(page, it) {
+  const el = mkSvg(page, it);
+  let html = '';
+  it.pts.forEach((q, i) => {
+    if (i) html += `<line x1="${it.pts[i - 1][0]}" y1="${it.pts[i - 1][1]}" x2="${q[0]}" y2="${q[1]}" class="lk" style="stroke:#1F2D3A;stroke-width:4"/>`;
+  });
+  it.pts.forEach((q, i) => { html += `<circle cx="${q[0]}" cy="${q[1]}" r="${it.r || 16}" class="bd" style="fill:${COLS[i % COLS.length]};stroke:#1F2D3A;stroke-width:3"/>`; });
+  el.innerHTML = html;
+  const bds = el.querySelectorAll('.bd'), lks = el.querySelectorAll('.lk');
+  bds.forEach((b, i) => {
+    gsap.set(b, { transformOrigin: '50% 50%', scale: 0 });
+    tl.to(b, { scale: 1, duration: 0.28, ease: 'back.out(3)' }, it.t + i * (it.gap || 0.25));
+    if (i) { gsap.set(lks[i - 1], { opacity: 0 }); tl.to(lks[i - 1], { opacity: 1, duration: 0.1 }, it.t + i * (it.gap || 0.25)); }
+  });
+  if (it.pen === false) return;
+  const dur = it.pts.length * (it.gap || 0.25);
+  const at = p => { const k = Math.min(it.pts.length - 1, Math.floor(p * it.pts.length)); return { x: it.x + it.pts[k][0], y: it.y + it.pts[k][1] }; };
+  addStroke({ t: it.t, dur, start: () => at(0), end: () => at(1), at });
+}
+
+/* ---------- build pages ---------- */
+SCRIPT.forEach((pg, pi) => {
+  const page = document.createElement('div');
+  page.className = 'page clip'; page.id = 'p' + pi;
+  page.dataset.start = pg.start; page.dataset.duration = ((pg.end || D) - pg.start).toFixed(2);
+  page.dataset.trackIndex = 2 + (pi % 2);
+  pagesEl.appendChild(page);
+  pg.items.forEach(it => {
+    if (it.k === 'text') doText(page, it);
+    else if (it.k === 'draw') doDraw(page, it);
+    else if (it.k === 'box') doBox(page, it);
+    else if (it.k === 'helix') doHelix(page, it, pg);
+    else if (it.k === 'beads') doBeads(page, it);
+  });
+  /* gentle camera push-in per page */
+  if ((pg.end || D) < D) tl.to(page.children, { opacity: 0, y: -40, duration: 0.35, stagger: 0.01, ease: 'power2.in' }, pg.end - 0.4);
+});
+
+/* ---------- pencil choreography ---------- */
+strokes.sort((a, b) => a.t - b.t);
+let prev = { t: 0, dur: 0, end: () => ({ x: 1150, y: 1500 }) };
+strokes.forEach(s => {
+  const freeFrom = prev.t + prev.dur;
+  const tt = Math.max(0.12, Math.min(0.38, s.t - freeFrom));
+  const pv = prev, a = { p: 0 };
+  tl.fromTo(a, { p: 0 }, { p: 1, duration: tt, ease: 'power2.inOut', immediateRender: false,
+    onUpdate() { const e = pv.end(), b = s.start(), p = a.p; setPen(e.x + (b.x - e.x) * p, e.y + (b.y - e.y) * p - Math.sin(Math.PI * p) * 34, 1 + 0.07 * Math.sin(Math.PI * p)); } }, s.t - tt);
+  const w = { p: 0 };
+  tl.fromTo(w, { p: 0 }, { p: 1, duration: s.dur, ease: 'none', immediateRender: false,
+    onUpdate() { const q = s.at(w.p); setPen(q.x, q.y, 1); } }, s.t);
+  prev = s;
+});
+/* idle life: slow sway + tiny tap while resting */
+tl.fromTo(P, { rotation: 56.5 }, { rotation: 59.5, duration: 0.9, yoyo: true, repeat: Math.max(1, Math.floor(D / 0.9) - 1), ease: 'sine.inOut', immediateRender: false }, 0);
+tl.set({}, {}, D);
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+
+</script>
+</body></html>
